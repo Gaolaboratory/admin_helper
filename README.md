@@ -1,73 +1,80 @@
-# React + TypeScript + Vite
+# Admission Helper
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern web application designed to streamline the evaluation process of PhD admission applications.
 
-Currently, two official plugins are available:
+![Admission Helper](https://via.placeholder.com/800x400?text=Admission+Helper+Preview)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- **Batch PDF Processing**: Upload and manage multiple applicant PDFs simultaneously.
+- **Smart Data Extraction**: Automatically extracts applicant names from filenames.
+- **Interactive Scoring**:
+  - **Radar Charts**: Visualizes scores in four categories (Academic, Research, Motivation, Overall).
+  - **Inverted Scale**: Optimized for ranking where 1 is "Best" and 5 is "Worst".
+- **Detailed Review**:
+  - Split-screen interface for simultaneous PDF viewing and scoring.
+  - **Notes**: Add custom comments and observations for each applicant.
+- **Data Management**:
+  - **Scoring Sheet**: Sortable and filterable table view of all assessments.
+  - **CSV Export**: Download full results including scores and notes for offline analysis.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- **Frontend**: React, TypeScript, Vite
+- **Styling**: Tailwind CSS, Lucide React (Icons)
+- **Visualization**: Recharts
+- **Containerization**: Docker, Nginx
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Prerequisites
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Node.js (v18+)
+- npm (v9+)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/your-username/admission_helper.git
+   cd admission_helper
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+## Docker & Deployment
+
+### Build Docker Image
+
+```bash
+docker build -t admission-helper:latest .
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Run with Docker
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+docker run -p 8080:80 admission-helper:latest
 ```
+Access the app at `http://localhost:8080`.
+
+### Kubernetes Deployment
+
+Deploy to your Kubernetes cluster using the provided manifests:
+
+```bash
+kubectl apply -f k8s/deployment.yaml
+```
+
+The service is configured as a `LoadBalancer` by default.
+
+## License
+
+[MIT](LICENSE)
